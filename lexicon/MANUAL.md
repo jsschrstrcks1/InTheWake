@@ -8,6 +8,16 @@ The source of cruisinginthewake.com, a static cruise-planning website with ship,
 
 Every change entry, newest first: what it was for, and what it made possible.
 
+### 20261130-sophos-skill-grok-admit-sync
+
+Task `noesis-launcher-record-source-20261129`.
+
+**Why.** This repo's copy of the sophos skill had drifted from the household source, one of three versions on main across six repos.
+
+**Enables.** The copy is byte-identical to the open-claw-stuff source again (the Project-Sophos superset, with the Grok admission paragraph), so skill-sync verify passes for it.
+
+**Untested:** a synced doctrine file; skill-sync verify is the check
+
 ### 20261119-state-machines-skill
 
 Task `state-machines-skill-20261119`.
