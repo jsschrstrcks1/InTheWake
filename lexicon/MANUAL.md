@@ -8,6 +8,16 @@ The source of cruisinginthewake.com, a static cruise-planning website with ship,
 
 Every change entry, newest first: what it was for, and what it made possible.
 
+### 20261211-ship-review-drop-and-planning-nav-canonical
+
+Task `itw-ship-review-drop-and-planning-nav-canonical`.
+
+**Why.** Ship overview pages carried a JSON-LD Review block incomplete on 154 of 293 pages (no ratingValue) and mass-identical (ratingValue=4 on 124), a manipulation-flag risk; the Planning dropdown link was split three ways: /planning.html (114), /planning/ (251, a 301 hop, no such directory), absent (914). Issues #1661 and #1633.
+
+**Enables.** Valid honest JSON-LD on every ship page (Review type removed; ship pages are informational, no per-ship ratings fabricated) and one canonical /planning.html Planning nav entry sitewide, no redirect hop, no duplicates.
+
+**Untested:** No automated unit test exists for this content/schema+nav change; verified empirically: node admin/validate-ship-page.js PASS on edited pages (koningsdam, quantum) with no new failure code, checked against a pre-edit git-stash baseline showing carnival-celebration's FAIL is pre-existing (missing videos); grep assertions: 0 Review schema and 0 /planning/ dir-form remaining, 0 duplicate planning entries.
+
 ### 20261130-sophos-skill-grok-admit-sync
 
 Task `noesis-launcher-record-source-20261129`.

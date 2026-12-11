@@ -626,7 +626,12 @@ function validateJSONLD($, filepath) {
   });
 
   // Check required types
-  const requiredTypes = ['Organization', 'WebSite', 'BreadcrumbList', 'Review', 'Person', 'WebPage', 'FAQPage'];
+  // #1661: ship overview pages are informational (WebPage/Article/Vehicle/FAQPage),
+  // not review content, so the Review schema was removed from every ship page and is
+  // no longer required. 'Review' is therefore dropped from this list; the guarded
+  // review-authenticity checks below (if (review) ...) skip cleanly when it is absent.
+  // 'Person' stays — it is still present via the Article author / author rail.
+  const requiredTypes = ['Organization', 'WebSite', 'BreadcrumbList', 'Person', 'WebPage', 'FAQPage'];
   for (const type of requiredTypes) {
     if (!foundTypes.includes(type)) {
       errors.push({ section: 'json_ld', rule: `missing_${type.toLowerCase()}`, message: `Missing ${type} JSON-LD schema`, severity: 'BLOCKING' });
